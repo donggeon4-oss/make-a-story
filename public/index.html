@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultimate AI Writing Studio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="logo">✨ Ultimate AI Studio</div>
+
+    <div class="header-right">
+      <label class="switch">
+        <input type="checkbox" id="darkToggle" onclick="toggleDarkMode()">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </header>
+
+  <!-- 레이아웃 전체 -->
+  <div class="layout">
+
+    <!-- 사이드바 -->
+    <aside class="sidebar">
+      <h2 class="menu-title">메뉴</h2>
+
+      <button class="navBtn" onclick="setMode('summary')">
+        <i class="ri-file-list-3-line"></i> 요약
+      </button>
+
+      <button class="navBtn" onclick="setMode('email')">
+        <i class="ri-mail-send-line"></i> 이메일 작성
+      </button>
+
+      <button class="navBtn" onclick="setMode('reply')">
+        <i class="ri-chat-1-line"></i> 답장 생성
+      </button>
+
+      <button class="navBtn" onclick="setMode('report')">
+        <i class="ri-newspaper-line"></i> 보고서
+      </button>
+
+      <h2 class="menu-title">블로그</h2>
+
+      <button class="navBtn" onclick="setMode('blog')">
+        <i class="ri-edit-box-line"></i> 블로그 완성본
+      </button>
+
+      <button class="navBtn" onclick="setMode('blog_step1')">📌 STEP1 키워드</button>
+      <button class="navBtn" onclick="setMode('blog_step2')">📌 STEP2 개요</button>
+      <button class="navBtn" onclick="setMode('blog_step3')">📌 STEP3 본문</button>
+
+      <h2 class="menu-title">리라이팅</h2>
+
+      <button class="navBtn" onclick="setMode('rewrite_soft')">부드럽게</button>
+      <button class="navBtn" onclick="setMode('rewrite_pro')">전문적으로</button>
+      <button class="navBtn" onclick="setMode('rewrite_short')">짧게</button>
+      <button class="navBtn" onclick="setMode('rewrite_long')">길게</button>
+
+      <h2 class="menu-title">SEO & 분석</h2>
+
+      <button class="navBtn" onclick="setMode('seo')">
+        <i class="ri-search-eye-line"></i> SEO 분석
+      </button>
+
+      <button class="navBtn" onclick="setMode('multi')">
+        <i class="ri-stack-line"></i> 스타일 3종 생성
+      </button>
+    </aside>
+
+    <!-- 메인 컨텐츠 -->
+    <main>
+
+      <!-- 입력 영역 -->
+      <div class="input-card glass">
+        <h2>✏️ 글 입력</h2>
+        <textarea id="input" placeholder="여기에 글을 입력하세요..." oninput="updateCount()"></textarea>
+        <div class="count-box">글자수: <span id="charCount">0</span>자</div>
+
+        <div class="options">
+          <select id="length">
+            <option value="short">짧게</option>
+            <option value="normal" selected>보통</option>
+            <option value="long">길게</option>
+          </select>
+
+          <select id="tone">
+            <option value="warm">따뜻하게</option>
+            <option value="formal">격식 있게</option>
+            <option value="casual">편하게</option>
+            <option value="professional">전문적으로</option>
+            <option value="fun">재밌게</option>
+          </select>
+        </div>
+
+        <button class="generate-btn" onclick="runAI()">✨ 생성하기</button>
+      </div>
+
+      <!-- 로딩 -->
+      <div id="loading" class="loading hidden">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <!-- 출력 영역 -->
+      <div class="output-card glass">
+        <h2>📄 결과</h2>
+        <pre id="output"></pre>
+
+        <div class="output-buttons">
+          <button onclick="copyText()">📋 복사</button>
+          <button onclick="downloadText()">💾 저장</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
